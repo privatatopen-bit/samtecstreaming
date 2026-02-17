@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Assinatura | SAMTEC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="userBody" class="hidden">
+    <nav class="navbar">
+        <div class="logo">SAMTEC<span>CLIENTE</span></div>
+        <button id="logoutBtn" class="btn btn-danger btn-sm">Sair</button>
+    </nav>
+    <div class="main-content">
+        <div class="grid-container">
+            <div class="card" id="statusCard">
+                <h3>Status da Assinatura</h3>
+                <div class="value" id="userStatus">Carregando...</div>
+                <p id="userPlan" style="color: var(--text-muted); margin-top: 5px;">...</p>
+            </div>
+            <div class="card" style="border-color: #f59e0b;">
+                <h3>Vencimento</h3>
+                <div class="value" id="userExpiry">--/--/----</div>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Dias restantes: <span id="daysLeft">0</span></p>
+            </div>
+        </div>
+        <div class="card" style="border: none;">
+            <h3>Ações Rápidas</h3>
+            <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-sm" onclick="alert('Redirecionando para MercadoPago...')">Renovar Agora</button>
+                <button class="btn btn-sm" style="background: #25D366; color: white;" onclick="window.open('https://wa.me/5511999999999', '_blank')">Suporte WhatsApp</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

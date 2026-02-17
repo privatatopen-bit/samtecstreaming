@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | SAMTEC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="adminBody" class="hidden">
+    <nav class="navbar">
+        <div class="logo">SAMTEC<span>ADMIN</span></div>
+        <button id="logoutBtn" class="btn btn-danger btn-sm">Sair</button>
+    </nav>
+    <div class="main-content">
+        <div class="grid-container">
+            <div class="card">
+                <h3>Total Usuários</h3>
+                <div class="value" id="totalUsers">0</div>
+            </div>
+            <div class="card" style="border-color: var(--success);">
+                <h3>Ativos</h3>
+                <div class="value" id="activeUsers">0</div>
+            </div>
+            <div class="card" style="border-color: var(--danger);">
+                <h3>Vencidos</h3>
+                <div class="value" id="expiredUsers">0</div>
+            </div>
+        </div>
+        <div class="flex-header">
+            <h2>Gestão de Clientes</h2>
+            <button onclick="document.getElementById('modalUser').classList.remove('hidden')" class="btn btn-primary btn-sm">+ Novo Cliente</button>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Nome</th><th>Plano</th><th>Vencimento</th><th>Status</th><th>Ações</th></tr>
+                </thead>
+                <tbody id="userTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+    <div id="modalUser" class="login-wrapper hidden" style="position: fixed; top: 0; left: 0; width: 100%; z-index: 100; background: rgba(0,0,0,0.8);">
+        <div class="login-card">
+            <h3>Novo Cliente</h3>
+            <form id="createUserForm">
+                <div class="form-group"><input type="text" id="newName" placeholder="Nome Completo" required></div>
+                <div class="form-group"><input type="email" id="newEmail" placeholder="Email" required></div>
+                <div class="form-group"><input type="password" id="newPass" placeholder="Senha Inicial" required></div>
+                <div class="form-group"><input type="tel" id="newPhone" placeholder="WhatsApp" required></div>
+                <div class="form-group">
+                    <select id="newPlan">
+                        <option value="Basic IPTV">Basic IPTV (R$ 25,00)</option>
+                        <option value="Gold 4K">Gold 4K (R$ 35,00)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Criar Cliente</button>
+                <button type="button" onclick="document.getElementById('modalUser').classList.add('hidden')" class="btn btn-danger" style="margin-top: 10px;">Cancelar</button>
+            </form>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
